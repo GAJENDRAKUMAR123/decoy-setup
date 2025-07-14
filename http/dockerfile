@@ -1,0 +1,38 @@
+# Base image
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install Apache, PHP, MySQL, and required libraries
+RUN apt-get update && \
+    apt-get install -y \
+    apache2 \
+    mysql-server \
+    php \
+    php-mysql \
+    curl \
+    wget \
+    net-tools \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Enable Apache modules
+RUN a2enmod rewrite
+
+# Copy the website files into the container
+COPY ./html/ /var/www/html/
+
+# Set correct permissions for the web files
+RUN chown -R www-data:www-data /var/www/html/ && \
+    chmod -R 755 /var/www/html/
+
+# Copy the SQL initialization script to set up the default database and user
+COPY ./init.sql /docker-entrypoint-initdb.d/
+
+# Expose port 80 for Apache and port 3306 for MySQL
+EXPOSE 80
+EXPOSE 3306
+
+# Start MySQL and Apache in the background, then tail the Apache logs
+CMD service mysql start && \
+    service apache2 start && \
+    tail -F /var/log/apache2/access.log
