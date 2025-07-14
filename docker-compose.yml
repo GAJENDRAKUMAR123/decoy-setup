@@ -1,0 +1,117 @@
+services:
+
+  http:
+    image: kummargajendra/gajendra:http2
+    container_name: http
+    hostname: http
+    ports:
+      - '80:80'
+
+  ssh:
+    image: ssh
+    container_name: ssh
+    ports:
+      - "${decoy}:2222:22"
+    volumes:
+      - ./logs:/var/log/
+    restart: always
+
+  rdp:
+    build: .
+    image: rdp_image
+    container_name: rdp_container
+    ports:
+      - "${decoy}:3389:3389"  # Expose RDP port
+    environment:
+      - users=guest:guest123, gajendra:gajendra123  # List of users with their passwords
+    restart: always
+    volumes:
+      - /tmp:/tmp  # Share /tmp directory
+
+  http_agent:
+    # build: ./agent
+    image: kummargajendra/gajendra:agent
+    container_name: http_agent
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc/localtime:/etc/localtime:ro  # Mount the host's localtime
+      - /etc/timezone:/etc/timezone:ro  # Mount the host's timezone
+    environment:
+      CONTAINER_NAME: "http"
+      TOPIC_NAME: "http_logs"
+      KAFKA_BROKER: "${connector}:9092"
+
+  ssh_agent:
+    image: agent
+    container_name: ssh_agent
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc/localtime:/etc/localtime:ro  # Mount the host's localtime
+      - /etc/timezone:/etc/timezone:ro  # Mount the host's timezone
+    environment:
+      CONTAINER_NAME: "ssh"
+      TOPIC_NAME: "ssh_logs"
+      KAFKA_BROKER: "${connector}:9092"
+
+  rdp_agent:
+    image: agent
+    container_name: rdp_agent
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc/localtime:/etc/localtime:ro  # Mount the host's localtime
+      - /etc/timezone:/etc/timezone:ro  # Mount the host's timezone
+    environment:
+      CONTAINER_NAME: "rdp"
+      TOPIC_NAME: "rdp_logs"
+      KAFKA_BROKER: "${connector}:9092"
+
+  kafka:
+    image: wurstmeister/kafka
+    container_name: kafka
+    ports:
+      - "9092:9092"
+    environment:
+      DOCKER_API_VERSION: 1.22
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_CREATE_TOPICS: "http_logs:1:1,ssh_logs:1:1"
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://${connector}:9092
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+    restart: always
+
+  zookeeper:
+    image: wurstmeister/zookeeper
+    container_name: zookeeper
+    ports:
+      - "2181:2181"
+    restart: always
+
+  mongo:
+    image: mongo
+    container_name: mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: user
+      MONGO_INITDB_ROOT_PASSWORD: password
+    ports:
+      - "192.168.31.66:27017:27017"
+    volumes:
+      - /home/gajendra/Documents/Database:/data/db
+
+  backend:
+    build: ./backend
+    image: backend
+    container_name: backend
+    environment:
+      # KAFKA_BROKER: "35.200.191.158:9092" ##34.47.132.115 just for testing
+      KAFKA_BROKER: "${connector}:9092"  # or your kafka service name in your network 
+      # KAFKA_TOPIC: "http_logs,ssh_logs"
+      KAFKA_TOPICS: "http_logs ssh_logs telnet_logs rdp_logs"
+      MONGO_URI: "mongodb://user:password@${connector}:27017/"
+    volumes:
+      - "./backend/app.log:/app/app.log"
+      - "./backend/ack.log:/app/ack.log"
+      - /etc/localtime:/etc/localtime:ro  # Mount the host's localtime
+      - /etc/timezone:/etc/timezone:ro  # Mount the host's timezone
+
+
+  
