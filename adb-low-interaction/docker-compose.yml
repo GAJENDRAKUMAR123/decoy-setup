@@ -1,0 +1,44 @@
+services:
+  adbhoney:
+    # build:
+    #   context: ..
+    #   dockerfile: docker/Dockerfile
+    image: docker-adbhoney
+    container_name: adbhoney
+    restart: unless-stopped
+    ports:
+      - "5555:5555/tcp"
+    volumes:
+      # - ./logs:/opt/adbhoney/logs
+      - ./files:/opt/adbhoney/dl
+      - ./output:/opt/adbhoney/output
+      - ./adbhoney.cfg:/etc/adbhoney.cfg:ro
+    security_opt:
+      - no-new-privileges:true
+
+# services:
+#   adbhoney:
+#     build:
+#       context: ..
+#       dockerfile: docker/Dockerfile
+
+#     container_name: adbhoney
+#     restart: unless-stopped
+
+#     ports:
+#       - "5555:5555/tcp"
+
+#     volumes:
+#       - ./logs:/opt/adbhoney/logs
+#       - ./dl:/opt/adbhoney/dl
+#       - ./adbhoney.cfg:/etc/adbhoney.cfg:ro
+
+#     security_opt:
+#       - no-new-privileges:true
+
+#     # healthcheck:
+#     #   test: ["CMD-SHELL", "python3 -c \"import socket; s=socket.create_connection(('127.0.0.1',5555),3); s.close()\""]
+#     #   interval: 30s
+#     #   timeout: 5s
+#     #   retries: 3
+#     #   start_period: 10s
