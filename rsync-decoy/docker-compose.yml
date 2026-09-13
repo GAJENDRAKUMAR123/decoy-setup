@@ -1,0 +1,30 @@
+services:
+  rsync-honeypot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rsync-honeypot
+    restart: unless-stopped
+    ports:
+      - "873:873"
+    volumes:
+      - ./logs:/var/log/rsync # log file
+      - ./honeypot/backup:/srv/rsync/share/backup # mapped dir
+      - ./honeypot/documents:/srv/rsync/share/documents # mapped dir
+
+    networks:
+      - honeypot_net
+    read_only: false
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+    cap_add:
+      - SETUID
+      - SETGID
+      - SYS_CHROOT
+    
+networks:
+  honeypot_net:
+    driver: bridge
