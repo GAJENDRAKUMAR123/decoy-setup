@@ -1,0 +1,18 @@
+services:
+  alpine-decoy:
+    build: .
+    container_name: ssh-alpine-node
+    environment:
+      - DECOY_USER=user
+      - DECOY_PASS=user
+    ports:
+      - "2224:22"
+    restart: unless-stopped
+    networks:
+      - decoy-net
+    volumes:
+      - ./logs:/var/log/decoy
+
+networks:
+  decoy-net:
+    driver: bridge

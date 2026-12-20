@@ -1,0 +1,24 @@
+Server listening on 0.0.0.0 port 22.
+Server listening on :: port 22.
+Connection from 172.20.0.1 port 34510 on 172.20.0.2 port 22 rdomain ""
+2026-12-20 15:36:49 [CREDS] user=root rhost=172.20.0.1 pass=toor
+Failed password for root from 172.20.0.1 port 34510 ssh2
+Connection from 172.20.0.1 port 48504 on 172.20.0.2 port 22 rdomain ""
+Invalid user admin from 172.20.0.1 port 48504
+2026-12-20 15:36:54 [CREDS] user=admin rhost=172.20.0.1 pass=
+Failed password for invalid user admin from 172.20.0.1 port 48504 ssh2
+Connection from 172.20.0.1 port 48520 on 172.20.0.2 port 22 rdomain ""
+2026-12-20 15:36:57 [CREDS] user=user rhost=172.20.0.1 pass=wrongpass99
+Failed password for user from 172.20.0.1 port 48520 ssh2
+Connection from 172.20.0.1 port 48524 on 172.20.0.2 port 22 rdomain ""
+2026-12-20 15:37:01 [CREDS] user=user rhost=172.20.0.1 pass=user
+Accepted password for user from 172.20.0.1 port 48524 ssh2
+User child is on pid 43
+Starting session: shell on pts/0 for user from 172.20.0.1 port 48524 id 0
+Close session: user user from 172.20.0.1 port 48524 id 0
+Connection closed by 172.20.0.1 port 48524
+Transferred: sent 6928, received 1936 bytes
+Closing connection to 172.20.0.1 port 48524
+Connection closed by authenticating user root 172.20.0.1 port 34510 [preauth]
+Connection closed by invalid user admin 172.20.0.1 port 48504 [preauth]
+Connection closed by authenticating user user 172.20.0.1 port 48520 [preauth]

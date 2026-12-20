@@ -1,0 +1,8 @@
+2026-12-20 15:37:01 [USER:user] [PWD:/home/user] 
+2026-12-20 15:37:02 [USER:user] [PWD:/home/user] whoami && id
+2026-12-20 15:37:04 [USER:user] [PWD:/home/user] uname -a && cat /etc/os-release | head -n 2
+2026-12-20 15:37:05 [USER:user] [PWD:/home/user] ip addr || ifconfig
+2026-12-20 15:37:07 [USER:user] [PWD:/home/user] ps aux | head -n 10
+2026-12-20 15:37:09 [USER:user] [PWD:/home/user] ls -la /home && ls -la /tmp
+2026-12-20 15:37:10 [USER:user] [PWD:/home/user] cat /etc/passwd | head -n 5
+2026-12-20 15:37:12 [USER:user] [PWD:/home/user] touch /tmp/sim_test.txt && rm -f /tmp/sim_test.txt
