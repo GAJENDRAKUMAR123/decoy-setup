@@ -1,0 +1,28 @@
+# Decoy Setup
+
+A centralized, containerized collection of low- and high-interaction security decoys and honeypots built with Docker and Docker Compose. It includes multiple protocol decoys along with supporting backend and agent services for telemetry collection and monitoring.
+
+## Repository Structure & Components
+
+| Component | Description | Documentation |
+| :--- | :--- | :--- |
+| **[`ssh-debian`](./ssh-debian/)** | Debian (`bookworm-slim`) high-interaction SSH decoy with PAM credential capture, interactive Bash command logging, and a MITRE ATT&CK simulation script | [View README](./ssh-debian/README.md) |
+| **[`adb-low-interaction`](./adb-low-interaction/)** | Low-interaction Android Debug Bridge (ADB) decoy | [View README](./adb-low-interaction/README.md) |
+| **[`http`](./http/)** | HTTP decoy service with request logging (`logger_http.sh`) | — |
+| **[`rsync-decoy`](./rsync-decoy/)** | Rsync protocol decoy service | — |
+| **[`backend`](./backend/)** | Backend service for decoy log/event handling (`app.log`) | — |
+| **[`agent`](./agent/)** | Agent component with Python dependencies (`requirements.txt`) | — |
+| `docker-compose.yml` | Root Compose configuration for orchestrating services | — |
+| `.env` | Environment variables for the root stack | — |
+
+## Tech Stack
+
+* **Languages:** Python, HTML, Shell, Dockerfile
+* **Containerization:** Docker & Docker Compose (BuildKit recommended)
+
+## Quick Start
+
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/GAJENDRAKUMAR123/decoy-setup.git](https://github.com/GAJENDRAKUMAR123/decoy-setup.git)
+cd decoy-setup
