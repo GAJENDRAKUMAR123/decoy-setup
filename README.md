@@ -6,7 +6,8 @@ A centralized, containerized collection of low- and high-interaction security de
 
 | Component | Description | Documentation |
 | :--- | :--- | :--- |
-| **[`ssh-alpine`](./ssh-alpine/)** | alpine 3.20 (`alpine:3.20`) high-interaction SSH decoy, interactive Bash command logging, and a MITRE ATT&CK simulation script | [View README](./ssh-alpine/readme.md) |
+| **[`ssh-centos`](./ssh-centos/)** | CentOS Stream 9 (`quay.io/centos/centos:stream9-minimal`) high-interaction SSH decoy, interactive Bash command logging, and a MITRE ATT&CK simulation script | [View README](./ssh-centos/readme.md) |
+| **[`ssh-centos`](./ssh-alpine/)** | alpine 3.20 (`alpine:3.20`) high-interaction SSH decoy, interactive Bash command logging, and a MITRE ATT&CK simulation script | [View README](./ssh-alpine/readme.md) |
 | **[`ssh-rocky`](./ssh-rocky/)** | Rocky Linux 9 (`rockylinux:9-minimal`) high-interaction SSH decoy, interactive Bash command logging, and a MITRE ATT&CK simulation script | [View README](./ssh-rocky/readme.md) |
 | **[`ssh-debian`](./ssh-debian/)** | Debian (`bookworm-slim`) high-interaction SSH decoy with PAM credential capture, interactive Bash command logging, and a MITRE ATT&CK simulation script | [View README](./ssh-debian/readme.md) |
 | **[`adb-low-interaction`](./adb-low-interaction/)** | Low-interaction Android Debug Bridge (ADB) decoy | [View README](./adb-low-interaction/README.md) |

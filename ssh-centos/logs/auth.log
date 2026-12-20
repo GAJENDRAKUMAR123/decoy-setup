@@ -1,0 +1,43 @@
+Server listening on 0.0.0.0 port 22.
+Server listening on :: port 22.
+main: SHA1 in signatures is disabled for RSA keys
+Connection from 172.21.0.1 port 36918 on 172.21.0.2 port 22 rdomain ""
+2026-12-20 17:26:33 [CREDS] user=root rhost=172.21.0.1 pass=toor
+Failed password for root from 172.21.0.1 port 36918 ssh2
+main: SHA1 in signatures is disabled for RSA keys
+Connection from 172.21.0.1 port 36920 on 172.21.0.2 port 22 rdomain ""
+Invalid user admin from 172.21.0.1 port 36920
+2026-12-20 17:26:39 [CREDS] user=admin rhost=172.21.0.1 pass=
+Failed password for invalid user admin from 172.21.0.1 port 36920 ssh2
+main: SHA1 in signatures is disabled for RSA keys
+Connection from 172.21.0.1 port 39042 on 172.21.0.2 port 22 rdomain ""
+2026-12-20 17:26:44 [CREDS] user=user rhost=172.21.0.1 pass=wrongpass99
+Failed password for user from 172.21.0.1 port 39042 ssh2
+main: SHA1 in signatures is disabled for RSA keys
+Connection from 172.21.0.1 port 39044 on 172.21.0.2 port 22 rdomain ""
+2026-12-20 17:26:49 [CREDS] user=user rhost=172.21.0.1 pass=user
+Accepted password for user from 172.21.0.1 port 39044 ssh2
+User child is on pid 49
+Starting session: shell on pts/0 for user from 172.21.0.1 port 39044 id 0
+syslogin_perform_logout: logout() returned an error
+Close session: user user from 172.21.0.1 port 39044 id 0
+Connection closed by 172.21.0.1 port 39044
+Transferred: sent 6256, received 1936 bytes
+Closing connection to 172.21.0.1 port 39044
+Connection closed by authenticating user root 172.21.0.1 port 36918 [preauth]
+Connection closed by invalid user admin 172.21.0.1 port 36920 [preauth]
+Connection closed by authenticating user user 172.21.0.1 port 39042 [preauth]
+srclimit_penalise: ipv4: new 172.21.0.1/32 deferred penalty of 5 seconds for penalty: failed authentication
+main: SHA1 in signatures is disabled for RSA keys
+Connection from 10.73.251.27 port 5453 on 172.21.0.2 port 22 rdomain ""
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 10.73.251.27 port 5453
+srclimit_penalise: ipv4: new 10.73.251.27/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+main: SHA1 in signatures is disabled for RSA keys
+Connection from 10.73.251.27 port 30746 on 172.21.0.2 port 22 rdomain ""
+Failed publickey for user from 10.73.251.27 port 30746 ssh2: RSA SHA256:lc8Y/ntIaRSYTHKCznjk2yu8AHVCZLGkKUSYLhLqLug
+Failed publickey for user from 10.73.251.27 port 30746 ssh2: ED25519 SHA256:QXXol/2QEnwICSi/AMHPFFcXIBwiSwbLkInIcVVf7sw
+2026-12-20 17:29:23 [CREDS] user=user rhost=10.73.251.27 pass=user
+Accepted password for user from 10.73.251.27 port 30746 ssh2
+User child is on pid 133
+Starting session: shell on pts/0 for user from 10.73.251.27 port 30746 id 0

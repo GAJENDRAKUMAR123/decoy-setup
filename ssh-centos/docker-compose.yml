@@ -1,0 +1,18 @@
+services:
+  centos-decoy:
+    build: .
+    container_name: ssh-centos-node
+    environment:
+      - DECOY_USER=user
+      - DECOY_PASS=user
+    ports:
+      - "2225:22"
+    restart: unless-stopped
+    networks:
+      - decoy-net
+    volumes:
+      - ./logs:/var/log/decoy
+
+networks:
+  decoy-net:
+    driver: bridge
