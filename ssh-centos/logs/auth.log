@@ -41,3 +41,5 @@ Failed publickey for user from 10.73.251.27 port 30746 ssh2: ED25519 SHA256:QXXo
 Accepted password for user from 10.73.251.27 port 30746 ssh2
 User child is on pid 133
 Starting session: shell on pts/0 for user from 10.73.251.27 port 30746 id 0
+Read error from remote host 10.73.251.27 port 30746: Connection reset by peer
+syslogin_perform_logout: logout() returned an error
