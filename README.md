@@ -28,3 +28,9 @@ A centralized, containerized collection of low- and high-interaction security de
 ```bash
 git clone [https://github.com/GAJENDRAKUMAR123/decoy-setup.git](https://github.com/GAJENDRAKUMAR123/decoy-setup.git)
 cd decoy-setup
+```
+
+### 2. Image - dockerhub
+```
+all images are stored in dockerhub - private repo [ devgajendra/images:<tag-name> ]
+```
