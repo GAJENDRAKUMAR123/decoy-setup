@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  debian-decoy:
+    build: .
+    container_name: ssh-decoy-node
+    environment:
+      - DECOY_USER=user
+      - DECOY_PASS=user
+    ports:
+      - "2222:22"
+    restart: unless-stopped
+    networks:
+      - decoy-net
+    volumes:
+      - ./logger.py:/opt/logger.py
+      - ./log_pass.sh:/opt/log_pass.sh
+      - ./entrypoint.sh:/entrypoint.sh
+
+networks:
+  decoy-net:
+    driver: bridge
