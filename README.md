@@ -6,6 +6,7 @@ A centralized, containerized collection of low- and high-interaction security de
 
 | Component | Description | Documentation |
 | :--- | :--- | :--- |
+| **[`ssh-rocky`](./ssh-rocky/)** | Debian (`bookworm-slim`) high-interaction SSH decoy with PAM credential capture, interactive Bash command logging, and a MITRE ATT&CK simulation script | [View README](./ssh-rocky/README.md) |
 | **[`ssh-debian`](./ssh-debian/)** | Debian (`bookworm-slim`) high-interaction SSH decoy with PAM credential capture, interactive Bash command logging, and a MITRE ATT&CK simulation script | [View README](./ssh-debian/README.md) |
 | **[`adb-low-interaction`](./adb-low-interaction/)** | Low-interaction Android Debug Bridge (ADB) decoy | [View README](./adb-low-interaction/README.md) |
 | **[`http`](./http/)** | HTTP decoy service with request logging (`logger_http.sh`) | — |
