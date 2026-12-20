@@ -1,0 +1,18 @@
+services:
+  rocky-decoy:
+    build: .
+    container_name: ssh-rocky-node
+    environment:
+      - DECOY_USER=user
+      - DECOY_PASS=user
+    ports:
+      - "2223:22"
+    restart: unless-stopped
+    networks:
+      - decoy-net
+    volumes:
+      - ./logs:/var/log/decoy
+
+networks:
+  decoy-net:
+    driver: bridge
