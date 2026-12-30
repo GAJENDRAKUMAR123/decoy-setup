@@ -11,6 +11,8 @@ A centralized, containerized collection of low- and high-interaction security de
 | **[`ssh-rocky`](./ssh-rocky/)** | Rocky Linux 9 (`rockylinux:9-minimal`) high-interaction SSH decoy, interactive Bash command logging, and a MITRE ATT&CK simulation script | [View README](./ssh-rocky/readme.md) |
 | **[`ssh-debian`](./ssh-debian/)** | Debian (`bookworm-slim`) high-interaction SSH decoy with PAM credential capture, interactive Bash command logging, and a MITRE ATT&CK simulation script | [View README](./ssh-debian/readme.md) |
 | **[`adb-low-interaction`](./adb-low-interaction/)** | Low-interaction Android Debug Bridge (ADB) decoy | [View README](./adb-low-interaction/README.md) |
+| **[`nginx-decoy`](./nginx-decoy/)** | Nginx-based HTTP login decoy with credential and request capture | [View README](./nginx-decoy/README.md) |
+| **[`tomcat-honeypot`](./tomcat-honeypot/)** | Tomcat-style HTTP/HTTPS honeypot with parsed and raw telemetry | [View README](./tomcat-honeypot/README.md) |
 | **[`http`](./http/)** | HTTP decoy service with request logging (`logger_http.sh`) | — |
 | **[`rsync-decoy`](./rsync-decoy/)** | Rsync protocol decoy service | — |
 | **[`backend`](./backend/)** | Backend service for decoy log/event handling (`app.log`) | — |
