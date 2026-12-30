@@ -1,0 +1,1 @@
+async function refresh(){try{const r=await fetch('/api/status');const s=await r.json();document.getElementById('status').textContent=Object.entries(s).map(([k,v])=>k+': '+(typeof v==='object'?JSON.stringify(v,null,2):v)).join('\n');}catch(e){document.getElementById('status').textContent='Unavailable';}}refresh();setInterval(refresh,5000);

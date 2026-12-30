@@ -1,0 +1,276 @@
+========== CONTAINER STATUS ==========
+NAME      IMAGE        COMMAND                  SERVICE   CREATED              STATUS              PORTS
+printer   printer-v3   "/bin/sh /app/entryp…"   printer   About a minute ago   Up About a minute   127.0.0.1:80->80/tcp, 127.0.0.1:443->443/tcp, 127.0.0.1:445->445/tcp, 127.0.0.1:515->515/tcp, 127.0.0.1:9100->9100/tcp, 127.0.0.1:161->161/udp, 127.0.0.1:6631->631/tcp
+
+========== DOCKER SECURITY ==========
+
+ReadonlyRootfs: false
+CapAdd: null
+CapDrop: null
+SecurityOpt: ["no-new-privileges:true"]
+Tmpfs: {"/app/shares/print":"size=32m,mode=0700,uid=65534,gid=65534,noexec,nosuid,nodev"}
+AppArmor: docker-default
+
+
+========== DIRECTORY PERMISSIONS ==========
+uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
+drwxr-xr-x 1     0     0 4096 Dec 30 12:33 /app
+drwxr-xr-x 1     0     0 4096 Dec 30 09:57 /app/shares
+drwx------ 2 65534 65534   40 Dec 30 12:33 /app/shares/print
+
+========== ROOT WRITE TEST ==========
+[PASS] Root write access
+
+========== GUEST WRITE TEST ==========
+uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
+[PASS] Guest write access
+
+========== SAMBA CAPABILITIES ==========
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+CapInh:	0000000000000000
+CapPrm:	00000000a80425fb
+CapEff:	00000000a80425fb
+CapBnd:	00000000a80425fb
+CapAmb:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+Seccomp_filters:	1
+
+========== SAMBA CONFIGURATION ==========
+Load smb config files from /app/config/smb.conf
+Loaded services file OK.
+Weak crypto is allowed by GnuTLS (e.g. NTLM as a compatibility fallback)
+
+Server role: ROLE_STANDALONE
+
+# Global parameters
+[global]
+	disable netbios = Yes
+	disable spoolss = Yes
+	load printers = No
+	log file = /app/logs/smb/access.log
+	map to guest = Bad User
+	max log size = 10240
+	netbios name = NETWORKPRINTER
+	printcap name = /dev/null
+	security = USER
+	server role = standalone server
+	server string = Generic Multifunction Printer
+	smb ports = 445
+	idmap config * : backend = tdb
+	follow symlinks = No
+	max connections = 12
+	printing = bsd
+
+
+[SCAN]
+	guest ok = Yes
+	path = /app/shares/scan
+
+
+[DOCUMENTS]
+	guest ok = Yes
+	path = /app/shares/documents
+
+
+[PRINT]
+	create mask = 0600
+	directory mask = 0700
+	force create mode = 0600
+	force directory mode = 0700
+	force group = nogroup
+	force user = nobody
+	guest ok = Yes
+	guest only = Yes
+	path = /app/shares/print
+	read only = No
+
+========== SMB UPLOAD TEST ==========
+NT_STATUS_ACCESS_DENIED opening remote file \diagnostic-1798634102.txt
+
+========== SAMBA ERROR LOGS ==========
+    rpc_parse: 5
+    rpc_srv: 5
+    rpc_cli: 5
+    passdb: 5
+    sam: 5
+    auth: 5
+    winbind: 5
+    vfs: 5
+    idmap: 5
+    quota: 5
+    acls: 5
+    locking: 5
+    msdfs: 5
+    dmapi: 5
+    registry: 5
+    scavenger: 5
+    dns: 5
+    ldb: 5
+    tevent: 5
+    auth_audit: 5
+    auth_json_audit: 5
+    kerberos: 5
+    drs_repl: 5
+    smb2: 5
+    smb2_credits: 5
+    dsdb_audit: 5
+    dsdb_json_audit: 5
+    dsdb_password_audit: 5
+    dsdb_password_json_audit: 5
+    dsdb_transaction_audit: 5
+    dsdb_transaction_json_audit: 5
+    dsdb_group_audit: 5
+    dsdb_group_json_audit: 5
+[2026/12/30 12:35:02.601149,  2] ../../source3/lib/tallocmsg.c:84(register_msg_pool_usage)
+  Registered MSG_REQ_POOL_USAGE
+[2026/12/30 12:35:02.601358,  5] ../../source3/passdb/pdb_interface.c:157(make_pdb_method_name)
+  Attempting to find a passdb backend to match tdbsam (tdbsam)
+[2026/12/30 12:35:02.601404,  5] ../../source3/passdb/pdb_interface.c:178(make_pdb_method_name)
+  Found pdb backend tdbsam
+[2026/12/30 12:35:02.601469,  5] ../../source3/passdb/pdb_interface.c:190(make_pdb_method_name)
+  pdb backend tdbsam has a valid init
+[2026/12/30 12:35:02.601650,  5] ../../lib/util/util_net.c:1021(print_socket_options)
+  socket options: SO_KEEPALIVE=1, SO_REUSEADDR=1, SO_BROADCAST=0, TCP_NODELAY=1, TCP_KEEPCNT=9, TCP_KEEPIDLE=7200, TCP_KEEPINTVL=75, IPTOS_LOWDELAY=0, IPTOS_THROUGHPUT=0, SO_REUSEPORT=1, SO_SNDBUF=87040, SO_RCVBUF=131072, SO_SNDLOWAT=1, SO_RCVLOWAT=1, SO_SNDTIMEO=0, SO_RCVTIMEO=0, TCP_QUICKACK=1, TCP_DEFER_ACCEPT=0, TCP_USER_TIMEOUT=0
+[2026/12/30 12:35:02.601760,  5] ../../lib/util/util_net.c:1021(print_socket_options)
+  socket options: SO_KEEPALIVE=1, SO_REUSEADDR=1, SO_BROADCAST=0, TCP_NODELAY=1, TCP_KEEPCNT=9, TCP_KEEPIDLE=7200, TCP_KEEPINTVL=75, IPTOS_LOWDELAY=0, IPTOS_THROUGHPUT=0, SO_REUSEPORT=1, SO_SNDBUF=87040, SO_RCVBUF=131072, SO_SNDLOWAT=1, SO_RCVLOWAT=1, SO_SNDTIMEO=0, SO_RCVTIMEO=0, TCP_QUICKACK=1, TCP_DEFER_ACCEPT=0, TCP_USER_TIMEOUT=0
+[2026/12/30 12:35:02.601904,  3] ../../lib/util/access.c:372(allow_access)
+  Allowed connection from 172.30.0.1 (172.30.0.1)
+[2026/12/30 12:35:02.602859,  3] ../../source3/smbd/smb2_oplock.c:1395(init_oplocks)
+  init_oplocks: initializing messages.
+[2026/12/30 12:35:02.603392,  3] ../../source3/smbd/smb2_negprot.c:341(smbd_smb2_request_process_negprot)
+  Selected protocol SMB3_11
+[2026/12/30 12:35:02.605777,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'gssapi_spnego' registered
+[2026/12/30 12:35:02.605851,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'gssapi_krb5' registered
+[2026/12/30 12:35:02.605874,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'gssapi_krb5_sasl' registered
+[2026/12/30 12:35:02.605892,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'spnego' registered
+[2026/12/30 12:35:02.605906,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'schannel' registered
+[2026/12/30 12:35:02.605921,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'ncalrpc_as_system' registered
+[2026/12/30 12:35:02.605935,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'sasl-EXTERNAL' registered
+[2026/12/30 12:35:02.605949,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'ntlmssp' registered
+[2026/12/30 12:35:02.605963,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'ntlmssp_resume_ccache' registered
+[2026/12/30 12:35:02.605977,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'http_basic' registered
+[2026/12/30 12:35:02.605991,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'http_ntlm' registered
+[2026/12/30 12:35:02.606004,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'http_negotiate' registered
+[2026/12/30 12:35:02.606021,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'krb5' registered
+[2026/12/30 12:35:02.606035,  3] ../../auth/gensec/gensec_start.c:1083(gensec_register)
+  GENSEC backend 'fake_gssapi_krb5' registered
+[2026/12/30 12:35:02.608931,  3] ../../auth/ntlmssp/ntlmssp_util.c:72(debug_ntlmssp_flags)
+  Got NTLMSSP neg_flags=0x62088215
+[2026/12/30 12:35:02.609658,  3] ../../auth/ntlmssp/ntlmssp_server.c:509(ntlmssp_server_preauth)
+  Got user=[guest] domain=[WORKGROUP] workstation=[UBUNTU] len1=24 len2=268
+[2026/12/30 12:35:02.609733,  3] ../../source3/auth/auth.c:201(auth_check_ntlm_password)
+  check_ntlm_password:  Checking password for unmapped user [WORKGROUP]\[guest]@[UBUNTU] with the new password interface
+[2026/12/30 12:35:02.609758,  3] ../../source3/auth/auth.c:204(auth_check_ntlm_password)
+  check_ntlm_password:  mapped user is: [WORKGROUP]\[guest]@[UBUNTU]
+[2026/12/30 12:35:02.609834,  3] ../../source3/auth/check_samsec.c:401(check_sam_security)
+  check_sam_security: Couldn't find user 'guest' in passdb.
+[2026/12/30 12:35:02.609859,  2] ../../source3/auth/auth.c:345(auth_check_ntlm_password)
+  check_ntlm_password:  Authentication for user [guest] -> [guest] FAILED with error NT_STATUS_NO_SUCH_USER, authoritative=1
+[2026/12/30 12:35:02.609905,  2] ../../auth/auth_log.c:647(log_authentication_event_human_readable)
+  Auth: [SMB2,(null)] user [WORKGROUP]\[guest] at [Wed, 30 Dec 2026 12:35:02.609890 UTC] with [NTLMv2] status [NT_STATUS_NO_SUCH_USER] workstation [UBUNTU] remote host [ipv4:172.30.0.1:60492] mapped to [WORKGROUP]\[guest]. local host [ipv4:172.30.0.2:445] 
+  {"timestamp": "2026-12-30T12:35:02.609989+0000", "type": "Authentication", "Authentication": {"version": {"major": 1, "minor": 2}, "eventId": 4625, "logonId": "0", "logonType": 3, "status": "NT_STATUS_NO_SUCH_USER", "localAddress": "ipv4:172.30.0.2:445", "remoteAddress": "ipv4:172.30.0.1:60492", "serviceDescription": "SMB2", "authDescription": null, "clientDomain": "WORKGROUP", "clientAccount": "guest", "workstation": "UBUNTU", "becameAccount": null, "becameDomain": null, "becameSid": null, "mappedAccount": "guest", "mappedDomain": "WORKGROUP", "netlogonComputer": null, "netlogonTrustAccount": null, "netlogonNegotiateFlags": "0x00000000", "netlogonSecureChannelType": 0, "netlogonTrustAccountSid": null, "passwordType": "NTLMv2", "duration": 1226}}
+[2026/12/30 12:35:02.610067,  3] ../../source3/auth/auth_util.c:2309(do_map_to_guest_server_info)
+  No such user guest [WORKGROUP] - using guest account
+[2026/12/30 12:35:02.610100,  3] ../../source3/param/loadparm.c:3978(lp_load_ex)
+  lp_load_ex: refreshing parameters
+[2026/12/30 12:35:02.610157,  3] ../../source3/param/loadparm.c:559(init_globals)
+  Initialising global parameters
+[2026/12/30 12:35:02.610236,  3] ../../source3/param/loadparm.c:2880(lp_do_section)
+  Processing section "[global]"
+[2026/12/30 12:35:02.610412,  2] ../../source3/param/loadparm.c:2897(lp_do_section)
+  Processing section "[SCAN]"
+[2026/12/30 12:35:02.610475,  2] ../../source3/param/loadparm.c:2897(lp_do_section)
+  Processing section "[DOCUMENTS]"
+[2026/12/30 12:35:02.610517,  2] ../../source3/param/loadparm.c:2897(lp_do_section)
+  Processing section "[PRINT]"
+[2026/12/30 12:35:02.610574,  3] ../../source3/param/loadparm.c:1681(lp_add_ipc)
+  adding IPC service
+[2026/12/30 12:35:02.611568,  3] ../../lib/util/access.c:372(allow_access)
+  Allowed connection from 172.30.0.1 (172.30.0.1)
+[2026/12/30 12:35:02.611663,  3] ../../source3/smbd/smb2_service.c:610(make_connection_snum)
+  make_connection_snum: Connect path is '/tmp' for service [IPC$]
+[2026/12/30 12:35:02.611729,  3] ../../source3/smbd/vfs.c:115(vfs_init_default)
+  Initialising default vfs hooks
+[2026/12/30 12:35:02.611753,  3] ../../source3/smbd/vfs.c:141(vfs_init_custom)
+  Initialising custom vfs hooks from [/[Default VFS]/]
+[2026/12/30 12:35:02.611892,  3] ../../source3/smbd/smb2_service.c:840(make_connection_snum)
+  ubuntu (ipv4:172.30.0.1:60492) connect to service IPC$ initially as user nobody (uid=65534, gid=65534) (pid 114)
+[2026/12/30 12:35:02.612391,  3] ../../source3/smbd/msdfs.c:1142(get_referred_path)
+  get_referred_path: |PRINT| in dfs path \127.0.0.1\PRINT is not a dfs root.
+[2026/12/30 12:35:02.612467,  3] ../../source3/smbd/smb2_server.c:3961(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: smbd_smb2_request_error_ex: idx[1] status[NT_STATUS_NOT_FOUND] || at ../../source3/smbd/smb2_ioctl.c:353
+[2026/12/30 12:35:02.612889,  3] ../../source3/smbd/smb2_service.c:933(close_cnum)
+  ubuntu (ipv4:172.30.0.1:60492) closed connection to service IPC$
+[2026/12/30 12:35:02.613369,  3] ../../lib/util/access.c:372(allow_access)
+  Allowed connection from 172.30.0.1 (172.30.0.1)
+[2026/12/30 12:35:02.613817,  1] ../../source3/param/loadparm.c:2552(lp_idmap_range)
+  idmap range not specified for domain '*'
+[2026/12/30 12:35:02.613985,  3] ../../source3/auth/token_util.c:688(finalize_local_nt_token)
+  Failed to fetch domain sid for WORKGROUP
+[2026/12/30 12:35:02.614398,  3] ../../source3/smbd/smb2_service.c:435(set_conn_force_user_group)
+  Forced user nobody
+[2026/12/30 12:35:02.614517,  3] ../../source3/smbd/smb2_service.c:325(find_forced_group)
+  Forced group nogroup
+[2026/12/30 12:35:02.614545,  3] ../../source3/smbd/smb2_service.c:610(make_connection_snum)
+  make_connection_snum: Connect path is '/app/shares/print' for service [PRINT]
+[2026/12/30 12:35:02.614567,  3] ../../source3/smbd/vfs.c:115(vfs_init_default)
+  Initialising default vfs hooks
+[2026/12/30 12:35:02.614581,  3] ../../source3/smbd/vfs.c:141(vfs_init_custom)
+  Initialising custom vfs hooks from [/[Default VFS]/]
+[2026/12/30 12:35:02.614751,  2] ../../source3/smbd/smb2_service.c:840(make_connection_snum)
+  ubuntu (ipv4:172.30.0.1:60492) connect to service PRINT initially as user nobody (uid=65534, gid=65534) (pid 114)
+[2026/12/30 12:35:02.615592,  3] ../../source3/smbd/smb2_server.c:3961(smbd_smb2_request_error_ex)
+  smbd_smb2_request_error_ex: smbd_smb2_request_error_ex: idx[1] status[NT_STATUS_ACCESS_DENIED] || at ../../source3/smbd/smb2_create.c:339
+[2026/12/30 12:35:02.616039,  2] ../../source3/smbd/smb2_service.c:933(close_cnum)
+  ubuntu (ipv4:172.30.0.1:60492) closed connection to service PRINT
+[2026/12/30 12:35:02.616683,  3] ../../source3/smbd/server_exit.c:229(exit_server_common)
+  Server exit (NT_STATUS_END_OF_FILE)
+
+========== KERNEL SECURITY LOGS ==========
+[22928.042250] audit: type=1400 audit(1798624481.906:226): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=235572 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[23039.405082] audit: type=1107 audit(1798624594.218:227): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[23340.880723] audit: type=1107 audit(1798624895.698:228): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[23530.072425] audit: type=1107 audit(1798625084.872:229): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[23530.308042] audit: type=1107 audit(1798625085.107:230): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[23533.699695] audit: type=1107 audit(1798625088.497:231): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[23560.414147] audit: type=1107 audit(1798625115.210:232): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[23614.176512] audit: type=1107 audit(1798625168.966:233): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[23914.171970] audit: type=1107 audit(1798625468.949:234): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[24307.016605] audit: type=1107 audit(1798625861.791:235): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[24607.013431] audit: type=1107 audit(1798626161.782:236): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[25018.758309] audit: type=1107 audit(1798626573.518:237): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[25032.065427] audit: type=1107 audit(1798626586.824:238): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[25626.071783] audit: type=1107 audit(1798627180.819:239): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[25926.038012] audit: type=1107 audit(1798627480.778:240): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[26031.923470] audit: type=1107 audit(1798627586.661:241): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[26032.165686] audit: type=1107 audit(1798627586.903:242): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[26670.913094] audit: type=1107 audit(1798628225.635:243): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[26672.210648] audit: type=1107 audit(1798628226.933:244): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[26674.922215] audit: type=1107 audit(1798628229.645:245): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[26702.485066] audit: type=1107 audit(1798628257.207:246): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[29974.505438] audit: type=1107 audit(1798631529.223:247): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[30268.537467] audit: type=1107 audit(1798631823.258:248): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[30730.400928] audit: type=1107 audit(1798632285.123:249): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[30730.667211] audit: type=1107 audit(1798632285.389:250): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[31777.512171] audit: type=1400 audit(1798633853.127:251): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=278590 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[31879.890084] audit: type=1107 audit(1798633955.504:252): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[31880.653388] audit: type=1107 audit(1798633956.270:253): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[31883.567947] audit: type=1107 audit(1798633959.184:254): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+[31910.495187] audit: type=1107 audit(1798633986.112:255): pid=740 uid=101 auid=4294967295 ses=4294967295 subj=unconfined msg='apparmor="DENIED" operation="dbus_signal"  bus="system" path="/org/freedesktop/login1" interface="org.freedesktop.DBus.Properties" member="PropertiesChanged" name=":1.9" mask="receive" pid=11704 label="snap.firefox.firefox" peer_pid=765 peer_label="unconfined"
+
+========== DIAGNOSTICS COMPLETE ==========

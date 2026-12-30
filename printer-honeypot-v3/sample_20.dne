@@ -1,0 +1,3 @@
+This is a harmless test payload for a Dionaea honeypot HTTP interaction demo.
+It is plain text only. It does not execute, exploit, install, persist, or modify the target.
+Purpose: generate benign HTTP events/logs in your own authorized lab.

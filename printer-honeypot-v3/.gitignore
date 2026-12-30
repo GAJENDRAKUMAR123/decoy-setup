@@ -1,0 +1,10 @@
+# Runtime evidence and diagnostic logs
+logs/*
+!logs/.gitkeep
+*.zip
+
+# Python and OS files
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

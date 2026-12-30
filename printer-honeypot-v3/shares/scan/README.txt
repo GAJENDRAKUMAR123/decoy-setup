@@ -1,0 +1,1 @@
+Synthetic printer scan folder.
