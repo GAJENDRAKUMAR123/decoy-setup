@@ -6,6 +6,7 @@ A centralized, containerized collection of low- and high-interaction security de
 
 | Component | Description | Documentation |
 | :--- | :--- | :--- |
+| **[`printer-honeypot-v3`](./printer-honeypot-v3/)** | A Debian 12-based containerized printer honeypot supporting SMB2/3, HTTP/S, JetDirect/PJL, LPD, SNMP, and CUPS for controlled security testing. | [View README](./printer-honeypot-v3/README.md) |
 | **[`ssh-centos`](./ssh-centos/)** | CentOS Stream 9 (`quay.io/centos/centos:stream9-minimal`) high-interaction SSH decoy, interactive Bash command logging, and a MITRE ATT&CK simulation script | [View README](./ssh-centos/readme.md) |
 | **[`ssh-alpine`](./ssh-alpine/)** | alpine 3.20 (`alpine:3.20`) high-interaction SSH decoy, interactive Bash command logging, and a MITRE ATT&CK simulation script | [View README](./ssh-alpine/readme.md) |
 | **[`ssh-rocky`](./ssh-rocky/)** | Rocky Linux 9 (`rockylinux:9-minimal`) high-interaction SSH decoy, interactive Bash command logging, and a MITRE ATT&CK simulation script | [View README](./ssh-rocky/readme.md) |
